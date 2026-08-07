@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Performance Analysis | AI Agent & ML Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <div class="logo-text">
+                <span class="brand-title">ATHLETE<span class="accent-text">AI</span></span>
+                <span class="brand-subtitle">Sports Performance Analysis & ML Studio</span>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="dashboard-tab">
+                <i class="fa-solid fa-chart-line"></i> Dashboard
+            </button>
+            <button class="nav-btn" data-tab="ml-predictor-tab">
+                <i class="fa-solid fa-sliders"></i> ML Predictor
+            </button>
+            <button class="nav-btn" data-tab="ai-agent-tab">
+                <i class="fa-solid fa-robot"></i> AI Agent Studio
+            </button>
+            <button class="nav-btn" data-tab="tactics-tab">
+                <i class="fa-solid fa-chess-board"></i> Match Simulator
+            </button>
+            <button class="nav-btn" data-tab="ds-explorer-tab">
+                <i class="fa-solid fa-database"></i> Data Science
+            </button>
+        </nav>
+
+        <div class="header-status">
+            <span class="status-badge live-status"><span class="pulse-dot"></span> ML Engine Active</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="app-content">
+
+        <!-- TAB 1: EXECUTIVE DASHBOARD -->
+        <section id="dashboard-tab" class="tab-pane active">
+            <div class="section-header">
+                <div>
+                    <h2>Squad Telemetry & Performance Overview</h2>
+                    <p>Real-time machine learning analytics and physiological load monitoring across active sports rosters.</p>
+                </div>
+                <div class="filter-group">
+                    <label for="dashboard-sport-filter"><i class="fa-solid fa-filter"></i> Sport:</label>
+                    <select id="dashboard-sport-filter" class="custom-select">
+                        <option value="All">All Sports</option>
+                        <option value="Soccer">Soccer</option>
+                        <option value="Basketball">Basketball</option>
+                        <option value="Tennis">Tennis</option>
+                        <option value="Track & Field">Track & Field</option>
+                        <option value="American Football">American Football</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="kpi-grid">
+                <div class="kpi-card glass-panel cyan-glow">
+                    <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-title">Total Active Athletes</span>
+                        <span id="kpi-total-athletes" class="kpi-value">--</span>
+                        <span class="kpi-subtext"><i class="fa-solid fa-circle-check"></i> Multi-sport telemetry</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel green-glow">
+                    <div class="kpi-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-title">Avg Performance Score</span>
+                        <span id="kpi-avg-perf" class="kpi-value">--</span>
+                        <span class="kpi-subtext"><i class="fa-solid fa-arrow-trend-up"></i> Scikit-Learn Regressor</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel purple-glow">
+                    <div class="kpi-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-title">Mean ACWR Workload Ratio</span>
+                        <span id="kpi-avg-acwr" class="kpi-value">--</span>
+                        <span class="kpi-subtext"><i class="fa-solid fa-shield-halved"></i> Optimal zone 1.0 - 1.3</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel red-glow">
+                    <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="kpi-data">
+                        <span class="kpi-title">High Injury Risk Alert</span>
+                        <span id="kpi-high-risk" class="kpi-value">--</span>
+                        <span class="kpi-subtext text-danger"><i class="fa-solid fa-circle-exclamation"></i> Immediate load cut needed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="dashboard-charts-grid">
+                <div class="glass-panel chart-box">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-line accent-text"></i> ACWR vs Performance Score</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-acwr-perf"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-panel chart-box">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-chart-pie accent-text"></i> Injury Risk Breakdown</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="chart-injury-risk"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-panel chart-box full-width">
+                    <div class="chart-header">
+                        <h3><i class="fa-solid fa-users-viewfinder accent-text"></i> Top Athlete Readiness Rankings</h3>
+                    </div>
+                    <div id="top-athletes-list" class="athlete-cards-row">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INTERACTIVE ML PREDICTOR -->
+        <section id="ml-predictor-tab" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Scikit-Learn Performance & Injury Predictor</h2>
+                    <p>Modify physiological and training parameters to view real-time ML inference predictions and feature importance.</p>
+                </div>
+            </div>
+
+            <div class="ml-workbench-grid">
+                <!-- Parameter Inputs Panel -->
+                <div class="glass-panel slider-panel">
+                    <h3><i class="fa-solid fa-sliders accent-text"></i> Physiological & Load Sliders</h3>
+                    
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>VO2 Max (mL/kg/min):</span>
+                            <span id="val-vo2" class="slider-val">62.0</span>
+                        </div>
+                        <input type="range" id="input-vo2" min="35" max="85" step="0.5" value="62.0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Sprint Speed (km/h):</span>
+                            <span id="val-sprint" class="slider-val">31.0</span>
+                        </div>
+                        <input type="range" id="input-sprint" min="20" max="38" step="0.2" value="31.0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>ACWR (Acute:Chronic Workload Ratio):</span>
+                            <span id="val-acwr" class="slider-val">1.20</span>
+                        </div>
+                        <input type="range" id="input-acwr" min="0.5" max="2.2" step="0.05" value="1.20">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>HRV (Heart Rate Variability ms):</span>
+                            <span id="val-hrv" class="slider-val">75.0</span>
+                        </div>
+                        <input type="range" id="input-hrv" min="20" max="130" step="1" value="75.0">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Sleep Duration (Hours):</span>
+                            <span id="val-sleep" class="slider-val">7.8</span>
+                        </div>
+                        <input type="range" id="input-sleep" min="4.0" max="11.0" step="0.2" value="7.8">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Fatigue Index (1 Fresh - 10 Exhausted):</span>
+                            <span id="val-fatigue" class="slider-val">3.5</span>
+                        </div>
+                        <input type="range" id="input-fatigue" min="1.0" max="10.0" step="0.5" value="3.5">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Muscle Asymmetry (% Imbalance):</span>
+                            <span id="val-asymmetry" class="slider-val">4.5</span>
+                        </div>
+                        <input type="range" id="input-asymmetry" min="0.0" max="20.0" step="0.5" value="4.5">
+                    </div>
+
+                    <div class="slider-group">
+                        <div class="slider-label-row">
+                            <span>Past Injury Count:</span>
+                            <span id="val-injuries" class="slider-val">1</span>
+                        </div>
+                        <input type="range" id="input-injuries" min="0" max="5" step="1" value="1">
+                    </div>
+
+                    <button id="btn-recalculate-ml" class="btn btn-primary full-width">
+                        <i class="fa-solid fa-microchip"></i> Run ML Model Inference
+                    </button>
+                </div>
+
+                <!-- ML Model Outputs Panel -->
+                <div class="ml-outputs-column">
+                    <!-- Predicted Score Card -->
+                    <div class="glass-panel ml-score-card">
+                        <div class="score-display-row">
+                            <div>
+                                <span class="score-title">Predicted Performance Rating</span>
+                                <div class="score-badge-box">
+                                    <span id="predicted-score-val" class="score-number">84.5</span>
+                                    <span class="score-max">/ 100</span>
+                                </div>
+                                <span id="model-type-badge" class="badge badge-info">RandomForestRegressor</span>
+                            </div>
+                            <div class="risk-badge-box">
+                                <span class="score-title">Injury Risk Level</span>
+                                <span id="predicted-risk-badge" class="risk-pill risk-low">LOW</span>
+                                <span id="acwr-zone-label" class="acwr-zone">Optimal ACWR</span>
+                            </div>
+                        </div>
+
+                        <!-- Risk Probabilities Bar -->
+                        <div class="probability-bars-container">
+                            <h4>Class Probability Distribution</h4>
+                            <div class="prob-row">
+                                <span>Low Risk:</span>
+                                <div class="prob-bar-bg"><div id="prob-bar-low" class="prob-bar-fill fill-green" style="width: 75%">75%</div></div>
+                            </div>
+                            <div class="prob-row">
+                                <span>Moderate Risk:</span>
+                                <div class="prob-bar-bg"><div id="prob-bar-mod" class="prob-bar-fill fill-warning" style="width: 20%">20%</div></div>
+                            </div>
+                            <div class="prob-row">
+                                <span>High Risk:</span>
+                                <div class="prob-bar-bg"><div id="prob-bar-high" class="prob-bar-fill fill-danger" style="width: 5%">5%</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feature Importance Breakdown -->
+                    <div class="glass-panel feature-imp-card">
+                        <h3><i class="fa-solid fa-chart-column accent-text"></i> Random Forest Feature Importances</h3>
+                        <div id="feature-importance-list" class="feature-list">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: AI AGENT STUDIO -->
+        <section id="ai-agent-tab" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Autonomous AI Sports Analytics Agent</h2>
+                    <p>Ask complex analytical questions. The agent invokes dataset tools, ML models, and coaching engines to output multi-step reasoning traces and actionable reports.</p>
+                </div>
+            </div>
+
+            <div class="agent-studio-grid">
+                <!-- Controls & Prompts -->
+                <div class="glass-panel agent-input-panel">
+                    <h3><i class="fa-solid fa-terminal accent-text"></i> Agent Query Console</h3>
+                    
+                    <div class="prompt-chips">
+                        <span class="chip" data-query="Identify high injury risk soccer players and generate load reduction plan.">
+                            <i class="fa-solid fa-triangle-exclamation"></i> High Risk Squad Audit
+                        </span>
+                        <span class="chip" data-query="Simulate match tactics for upcoming fixture and evaluate lineup readiness.">
+                            <i class="fa-solid fa-chess"></i> Simulate Match Strategy
+                        </span>
+                        <span class="chip" data-query="Predict top performing sprinter and analyze VO2 max impact.">
+                            <i class="fa-solid fa-person-running"></i> Performance Deep Dive
+                        </span>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <textarea id="agent-query-input" rows="4" placeholder="Enter custom instructions for the AI Agent (e.g. 'Analyze squad fatigue for midfielders and recommend 7-day periodization')..."></textarea>
+                    </div>
+
+                    <button id="btn-run-agent" class="btn btn-accent full-width">
+                        <i class="fa-solid fa-play"></i> Launch Autonomous AI Agent
+                    </button>
+
+                    <div class="agent-tools-info">
+                        <h4><i class="fa-solid fa-toolbox"></i> Equipped Agent Tools</h4>
+                        <ul>
+                            <li><code>query_squad_data</code> (Filtered dataset search)</li>
+                            <li><code>run_performance_model</code> (ML regressor)</li>
+                            <li><code>assess_injury_risk</code> (ML classifier & ACWR)</li>
+                            <li><code>simulate_match_tactics</code> (Monte Carlo engine)</li>
+                            <li><code>generate_coaching_plan</code> (Periodization protocols)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Execution Trace & Report Output -->
+                <div class="agent-output-column">
+                    <div class="glass-panel trace-card">
+                        <h3><i class="fa-solid fa-diagram-project accent-text"></i> Step-by-Step Reasoning Trace</h3>
+                        <div id="agent-trace-container" class="trace-timeline">
+                            <div class="placeholder-msg">
+                                <i class="fa-solid fa-robot"></i>
+                                <p>Launch a query to view the AI Agent's thought process, tool invocations, and live intermediate outputs.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="agent-report-container" class="glass-panel report-card hidden">
+                        <!-- Populated upon completion -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: MATCH TACTICAL SIMULATOR -->
+        <section id="tactics-tab" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Monte Carlo Match Outcome Simulator</h2>
+                    <p>Simulate fixture outcomes by pairing starting lineup readiness against opponent power ratings.</p>
+                </div>
+            </div>
+
+            <div class="tactics-grid">
+                <div class="glass-panel simulator-inputs">
+                    <h3><i class="fa-solid fa-shield-halved accent-text"></i> Match Configuration</h3>
+                    
+                    <div class="input-group">
+                        <label for="opponent-rating-input">Opponent Power Rating (40 - 99):</label>
+                        <div class="slider-label-row">
+                            <input type="range" id="opponent-rating-input" min="50" max="95" value="80" step="1">
+                            <span id="val-opponent-rating" class="slider-val">80</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="sim-iterations">Monte Carlo Simulations:</label>
+                        <select id="sim-iterations" class="custom-select">
+                            <option value="500">500 Iterations (Fast)</option>
+                            <option value="1000" selected>1,000 Iterations (Recommended)</option>
+                            <option value="2500">2,500 Iterations (High Precision)</option>
+                        </select>
+                    </div>
+
+                    <button id="btn-run-simulation" class="btn btn-primary full-width">
+                        <i class="fa-solid fa-gamepad"></i> Run Match Simulation
+                    </button>
+                </div>
+
+                <div class="glass-panel simulator-results">
+                    <h3><i class="fa-solid fa-trophy accent-text"></i> Simulated Outcome & Probabilities</h3>
+                    <div id="simulation-output-wrapper">
+                        <div class="sim-score-banner">
+                            <div class="team-block">
+                                <span class="team-name">OUR SQUAD</span>
+                                <span id="sim-squad-readiness" class="readiness-tag">Readiness: --</span>
+                            </div>
+                            <div class="score-vs">
+                                <span id="sim-exp-score" class="vs-text">VS</span>
+                                <span class="sim-label">Expected Score</span>
+                            </div>
+                            <div class="team-block">
+                                <span class="team-name">OPPONENT</span>
+                                <span id="sim-opp-rating" class="readiness-tag">Rating: 80</span>
+                            </div>
+                        </div>
+
+                        <!-- Probabilities Cards -->
+                        <div class="prob-cards-trio">
+                            <div class="prob-card win-card">
+                                <span class="prob-title">WIN PROBABILITY</span>
+                                <span id="sim-win-pct" class="prob-number">--%</span>
+                            </div>
+                            <div class="prob-card draw-card">
+                                <span class="prob-title">DRAW PROBABILITY</span>
+                                <span id="sim-draw-pct" class="prob-number">--%</span>
+                            </div>
+                            <div class="prob-card loss-card">
+                                <span class="prob-title">LOSS PROBABILITY</span>
+                                <span id="sim-loss-pct" class="prob-number">--%</span>
+                            </div>
+                        </div>
+
+                        <div id="sim-insights-list" class="sim-insights-box">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: DATA SCIENCE EXPLORER -->
+        <section id="ds-explorer-tab" class="tab-pane">
+            <div class="section-header">
+                <div>
+                    <h2>Exploratory Data Science Studio</h2>
+                    <p>Filter, sort, and inspect multi-sport physiological telemetry and export dataset CSVs.</p>
+                </div>
+                <div>
+                    <button id="btn-export-csv" class="btn btn-secondary">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel explorer-table-card">
+                <div class="table-controls">
+                    <input type="text" id="search-athlete-input" placeholder="Search athlete by name or position..." class="search-input">
+                    <select id="ds-risk-filter" class="custom-select">
+                        <option value="All">All Injury Risk Levels</option>
+                        <option value="High">High Risk Only</option>
+                        <option value="Moderate">Moderate Risk Only</option>
+                        <option value="Low">Low Risk Only</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Athlete Name</th>
+                                <th>Sport</th>
+                                <th>Position</th>
+                                <th>Perf Score</th>
+                                <th>Risk Level</th>
+                                <th>ACWR</th>
+                                <th>HRV (ms)</th>
+                                <th>Sleep (h)</th>
+                                <th>Fatigue</th>
+                                <th>VO2 Max</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ds-table-body">
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Sports Performance Analysis Platform &copy; 2026 | Powered by Scikit-Learn, FastAPI & Autonomous AI Agents</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
